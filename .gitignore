@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Trained model artifact - regenerated from labeled_transactions.csv
+data/model.joblib
+
+# Accumulated real financial data - never commit real transactions.
+# Keep the file present (as an empty/seed template) but ignore local growth.
+data/labeled_transactions.csv
+
+# Output ledgers may contain real financial data
+*.output.csv
+out.csv
+out_corrected.csv
+
+# Environment
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

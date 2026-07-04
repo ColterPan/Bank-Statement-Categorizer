@@ -1,0 +1,174 @@
+# Category rules for the bank statement categorizer.
+#
+# Categories are checked top-to-bottom; the first category whose keywords
+# match the transaction description wins. Keywords are matched as
+# case-insensitive substrings. Edit this file freely to tune categorization
+# for your bank's transaction descriptions - no code changes required.
+
+categories:
+  Payroll/Income:
+    keywords:
+      - payroll
+      - direct dep
+      - salary
+      - paycheck
+      - "employer"
+
+  Rent/Mortgage:
+    keywords:
+      - rent payment
+      - mortgage
+      - landlord
+      - property mgmt
+
+  Groceries:
+    keywords:
+      - walmart
+      - kroger
+      - safeway
+      - whole foods
+      - trader joe
+      - aldi
+      - grocery
+      - supermarket
+      - costco
+
+  Dining:
+    keywords:
+      - restaurant
+      - starbucks
+      - mcdonald
+      - chipotle
+      - doordash
+      - uber eats
+      - grubhub
+      - cafe
+      - coffee
+      - pizza
+
+  Utilities:
+    keywords:
+      - electric
+      - water utility
+      - gas company
+      - power company
+      - utility
+      - sewer
+
+  Transportation:
+    keywords:
+      - uber
+      - lyft
+      - metro transit
+      - parking
+      - toll
+
+  Fuel:
+    keywords:
+      - shell
+      - chevron
+      - exxon
+      - gas station
+      - fuel
+
+  Insurance:
+    keywords:
+      - insurance
+      - geico
+      - state farm
+      - allstate
+
+  Healthcare:
+    keywords:
+      - pharmacy
+      - cvs
+      - walgreens
+      - clinic
+      - medical
+      - dental
+      - doctor
+
+  Subscriptions/Software:
+    keywords:
+      - netflix
+      - spotify
+      - hulu
+      - adobe
+      - microsoft 365
+      - subscription
+      - saas
+      - github
+      - openai
+      - anthropic
+
+  Bank Fees:
+    keywords:
+      - overdraft
+      - service fee
+      - maintenance fee
+      - atm fee
+      - nsf fee
+
+  Travel:
+    keywords:
+      - airline
+      - hotel
+      - airbnb
+      - expedia
+      - delta air
+      - united air
+
+  Shopping/Retail:
+    keywords:
+      - amazon
+      - target
+      - best buy
+      - ebay
+      - retail
+
+  Entertainment:
+    keywords:
+      - movie
+      - cinema
+      - concert
+      - ticketmaster
+      - steam
+
+  Education:
+    keywords:
+      - tuition
+      - university
+      - college
+      - student loan
+
+  Charity/Donations:
+    keywords:
+      - donation
+      - charity
+      - nonprofit
+
+  Transfers:
+    keywords:
+      - transfer to
+      - transfer from
+      - zelle
+      - venmo
+      - paypal transfer
+      - payment thank you
+      - payment received
+      - "autopay"
+
+  Taxes:
+    keywords:
+      - irs
+      - tax payment
+      - state tax
+
+# If no category above matches a transaction, this heuristic runs before
+# giving up: a positive amount transaction with no keyword match is likely
+# unrecognized income rather than an expense.
+fallback_positive_amount_category: Payroll/Income
+
+# Category used when neither the keyword rules nor the fallback heuristic
+# apply, and no trained ML model is available to guess.
+unmatched_category: Uncategorized

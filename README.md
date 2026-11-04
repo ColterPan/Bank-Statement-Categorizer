@@ -12,6 +12,16 @@ flagged rows — no hand-built training set required to get started.
 See [docs/architecture.md](docs/architecture.md) for how the pipeline fits
 together.
 
+## Screenshots
+
+_From running `categorize` on the bundled `sample_data/` statements._
+
+![Run summary](docs/screenshots/categorize-run.png)
+*Run summary*
+
+![Output: rows the rules can't place are flagged for review instead of guessed](docs/screenshots/categorized.png)
+*Output: rows the rules can't place are flagged for review instead of guessed*
+
 ## Install
 
 Requires Python 3.10+.
